@@ -685,6 +685,10 @@ app.get('*', (req, res, next) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Polnep Digital Library berjalan di http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Polnep Digital Library berjalan di http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

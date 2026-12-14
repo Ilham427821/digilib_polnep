@@ -1,9 +1,12 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const DATA_DIR = path.join(__dirname);
-const DB_PATH = path.join(DATA_DIR, 'db.json');
+const IS_VERCEL = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_DIR = IS_VERCEL ? os.tmpdir() : path.join(__dirname);
+const DB_PATH = path.join(DATA_DIR, IS_VERCEL ? 'polnep_digilib_db.json' : 'db.json');
+let memoryDb = null;
 
 const CATEGORIES = [
   { id: 'tata-boga', name: 'Tata Boga', color: '#7367F0', bgClass: 'bg-purple' },
@@ -382,26 +385,51 @@ function createInitialDb() {
 }
 
 function ensureDb() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DB_PATH)) {
-    const initial = createInitialDb();
-    fs.writeFileSync(DB_PATH, JSON.stringify(initial, null, 2), 'utf8');
+  if (memoryDb) return;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(DB_PATH)) {
+      const initial = createInitialDb();
+      memoryDb = initial;
+      fs.writeFileSync(DB_PATH, JSON.stringify(initial, null, 2), 'utf8');
+    }
+  } catch {
+    if (!memoryDb) {
+      memoryDb = createInitialDb();
+    }
   }
 }
 
 function readDb() {
   ensureDb();
-  const raw = fs.readFileSync(DB_PATH, 'utf8');
-  return JSON.parse(raw);
+  try {
+    if (fs.existsSync(DB_PATH)) {
+      const raw = fs.readFileSync(DB_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      memoryDb = parsed;
+      return parsed;
+    }
+  } catch {}
+  if (!memoryDb) {
+    memoryDb = createInitialDb();
+  }
+  return memoryDb;
 }
 
 function writeDb(db) {
-  ensureDb();
-  const tmpPath = DB_PATH + '.tmp';
-  fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), 'utf8');
-  fs.renameSync(tmpPath, DB_PATH);
+  memoryDb = db;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const tmpPath = DB_PATH + '.tmp';
+    fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), 'utf8');
+    fs.renameSync(tmpPath, DB_PATH);
+  } catch {
+    // Fallback safely to in-memory store on read-only serverless filesystems
+  }
 }
 
 module.exports = {
