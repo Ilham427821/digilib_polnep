@@ -178,16 +178,46 @@
     setTimeout(() => toast.remove(), 3200);
   }
 
+  let usingOfflineFallback = false;
+
   async function api(url, options = {}) {
-    const res = await fetch(url, {
-      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-      ...options
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      throw new Error(data.error || 'Terjadi kesalahan pada server.');
+    if (usingOfflineFallback && typeof window.digilibLocalApi === 'function') {
+      return window.digilibLocalApi(url, options);
     }
-    return data;
+    try {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('NON_JSON_RESPONSE');
+      }
+      const data = await res.json().catch(() => null);
+      if (!data) {
+        throw new Error('INVALID_JSON_RESPONSE');
+      }
+      if (!res.ok) {
+        // If backend failed due to MySQL not running (500), switch cleanly to offline fallback
+        if (res.status >= 500 && typeof window.digilibLocalApi === 'function') {
+          usingOfflineFallback = true;
+          return window.digilibLocalApi(url, options);
+        }
+        throw new Error(data.error || 'Terjadi kesalahan pada server.');
+      }
+      return data;
+    } catch (err) {
+      const isNetworkOrStatic =
+        err.message === 'NON_JSON_RESPONSE' ||
+        err.message === 'INVALID_JSON_RESPONSE' ||
+        err instanceof TypeError ||
+        /failed to fetch|networkerror/i.test(String(err.message || ''));
+      if (isNetworkOrStatic && typeof window.digilibLocalApi === 'function') {
+        usingOfflineFallback = true;
+        return window.digilibLocalApi(url, options);
+      }
+      throw err;
+    }
   }
 
   function openModal(id) {

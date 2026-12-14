@@ -104,7 +104,7 @@ session_start();
 
           <!-- Auth Buttons (when logged out) -->
           <div id="guestAuthActions" class="flex items-center gap-2">
-            <button type="button" id="openRegisterBtn" class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer nav-register-btn">
+            <button type="button" id="openRegisterBtn" class="px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer nav-register-btn">
               Daftar
             </button>
             <button type="button" id="openLoginBtn" class="p-2 border rounded-lg items-center text-sm text-center font-semibold cursor-pointer nav-login-btn">
@@ -694,6 +694,7 @@ session_start();
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="public/vendor/glider.js"></script>
+  <script src="public/js/fallback-data.js"></script>
   <script src="public/js/app.js"></script>
 </body>
 </html>

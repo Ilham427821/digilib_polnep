@@ -43,10 +43,19 @@ body {
 }
 
 .nav-register-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
   border: 1.5px solid var(--digilib-primary);
   background-color: #ffffff;
   color: var(--digilib-primary);
   transition: background-color 0.15s, color 0.15s;
+}
+
+@media (min-width: 640px) {
+  .nav-register-btn {
+    display: inline-flex;
+  }
 }
 
 .nav-register-btn:hover {
