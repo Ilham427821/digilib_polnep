@@ -9,18 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/vendor/glider.min.css" media="all" />
-  <link rel="stylesheet" href="/css/digilib-tailwind.css" media="all" />
-  <link rel="stylesheet" href="/css/styles.css?v=2" media="all" />
+  <link rel="stylesheet" href="vendor/glider.min.css" media="all" />
+  <link rel="stylesheet" href="css/digilib-tailwind.css" media="all" />
+  <link rel="stylesheet" href="css/styles.css?v=3" media="all" />
 </head>
-<body class="bg-white" data-asset-base="/">
+<body class="bg-white" data-asset-base="" data-static-mode="1">
   <!-- Header (Desktop & Mobile sesuai Figma Digilib Polnep) -->
   <nav class="fixed top-0 w-full bg-white shadow-md px-4 py-2 md:px-6 lg:px-24 md:py-3 z-20">
     <div class="mx-auto">
       <div class="flex justify-between items-center gap-2">
         <div class="w-5/12 md:w-3/12 lg:w-2/12 mr-2 md:mr-6 shrink-0">
           <a href="#" id="brandHomeBtn" aria-label="Beranda Polnep Digital Library" class="flex items-center gap-2">
-            <img src="/images/KBK2892267_head.png" alt="Polnep Digital Library" class="max-h-[44px] md:max-h-[48px]" />
+            <img src="images/KBK2892267_head.png" alt="Polnep Digital Library" class="max-h-[44px] md:max-h-[48px]" />
           </a>
         </div>
 
@@ -146,7 +146,7 @@
     <div class="grid grid-cols-4 md:grid-cols-4 lg:grid-cols-8 gap-4 px-4">
       <button type="button" id="downloadWinBtn" class="text-center">
         <div class="p-3 rounded-xl border border-slate-50 shadow-md hover:shadow-lg duration-150 ease-out cursor-pointer bg-white">
-          <img class="mx-auto w-12" src="/images/windows.png" alt="Windows" />
+          <img class="mx-auto w-12" src="images/windows.png" alt="Windows" />
         </div>
         <div class="text-xs md:text-sm text-black font-semibold mt-3">Windows</div>
       </button>
@@ -357,7 +357,7 @@
     <div class="modal-sheet auth-modal" id="authModalSheet">
       <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Tutup">&times;</button>
       <div class="auth-logo-wrap">
-        <img src="/images/KBK2892267_head.png" alt="Polnep Digital Library" class="auth-logo-img" />
+        <img src="images/KBK2892267_head.png" alt="Polnep Digital Library" class="auth-logo-img" />
       </div>
 
       <div class="auth-tabs" role="tablist">
@@ -608,7 +608,7 @@
     <div class="modal-sheet info-modal">
       <button type="button" class="modal-close" data-close-modal="aboutModal" aria-label="Tutup">&times;</button>
       <div class="info-modal-icon">
-        <img src="/images/KBK2892267_head.png" alt="Polnep Digital Library" style="max-height: 48px;" />
+        <img src="images/KBK2892267_head.png" alt="Polnep Digital Library" style="max-height: 48px;" />
       </div>
       <h3 class="modal-heading center">Tentang Polnep Digital Library</h3>
       <p class="info-modal-text">
@@ -638,7 +638,7 @@
     <div class="modal-sheet info-modal">
       <button type="button" class="modal-close" data-close-modal="downloadModal" aria-label="Tutup">&times;</button>
       <div class="info-modal-icon">
-        <img src="/images/windows.png" alt="Windows" width="52" height="52" />
+        <img src="images/windows.png" alt="Windows" width="52" height="52" />
       </div>
       <h3 class="modal-heading center">Polnep Digital Library Desktop</h3>
       <p class="info-modal-text">
@@ -651,8 +651,8 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/vendor/glider.js"></script>
-  <script src="/js/fallback-data.js?v=2"></script>
-  <script src="/js/app.js?v=2"></script>
+  <script src="vendor/glider.js"></script>
+  <script src="js/fallback-data.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

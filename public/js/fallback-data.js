@@ -368,7 +368,7 @@
 
   window.digilibLocalApi = async function digilibLocalApi(url, options = {}) {
     const db = loadDb();
-    const u = new URL(url, window.location.origin);
+    const u = new URL(url, 'http://localhost/');
     const action = u.searchParams.get('action') || '';
     const body = options.body ? JSON.parse(options.body) : {};
     const student = db.currentStudentId

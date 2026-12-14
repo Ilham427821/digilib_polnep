@@ -1,16 +1,22 @@
 (() => {
-  const ASSET_BASE = document.body.getAttribute('data-asset-base') || 'public/';
+  const ASSET_BASE = document.body.hasAttribute('data-asset-base')
+    ? document.body.getAttribute('data-asset-base')
+    : 'public/';
 
   function resolveAsset(pathStr) {
     if (!pathStr) return `${ASSET_BASE}images/covers/elektronika-digital-2.svg`;
     const str = String(pathStr);
     if (/^https?:\/\//i.test(str) || str.startsWith('data:')) return str;
+    if (ASSET_BASE === '') {
+      if (str.startsWith('public/')) return str.slice('public/'.length);
+      return str.startsWith('/') ? str.slice(1) : str;
+    }
     if (ASSET_BASE === '/') {
       if (str.startsWith('public/')) return '/' + str.slice('public/'.length);
       return str.startsWith('/') ? str : '/' + str;
     }
-    if (str.startsWith('/images/')) return 'public' + str;
-    if (str.startsWith('images/')) return 'public/' + str;
+    if (str.startsWith('/images/')) return ASSET_BASE + str.slice(1);
+    if (str.startsWith('images/')) return ASSET_BASE + str;
     return str;
   }
 
@@ -178,7 +184,9 @@
     setTimeout(() => toast.remove(), 3200);
   }
 
-  let usingOfflineFallback = false;
+  let usingOfflineFallback =
+    document.body.getAttribute('data-static-mode') === '1' ||
+    window.location.protocol === 'file:';
 
   async function api(url, options = {}) {
     if (usingOfflineFallback && typeof window.digilibLocalApi === 'function') {
