@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#0f172a"/>
+  <rect x="18" y="14" width="284" height="72" rx="6" fill="#334155"/>
+  <g fill="#cbd5e1">
+    <rect x="30" y="26" width="28" height="46" rx="3"/>
+    <rect x="66" y="26" width="28" height="46" rx="3"/>
+    <rect x="102" y="26" width="28" height="46" rx="3"/>
+    <rect x="138" y="26" width="28" height="46" rx="3"/>
+    <rect x="174" y="26" width="28" height="46" rx="3"/>
+    <rect x="210" y="26" width="28" height="46" rx="3"/>
+    <rect x="246" y="26" width="28" height="46" rx="3"/>
+  </g>
+  <g fill="#2563eb">
+    <rect x="36" y="42" width="16" height="10" rx="2"/>
+    <rect x="72" y="42" width="16" height="10" rx="2"/>
+    <rect x="108" y="42" width="16" height="10" rx="2"/>
+    <rect x="144" y="42" width="16" height="10" rx="2"/>
+    <rect x="180" y="42" width="16" height="10" rx="2"/>
+    <rect x="216" y="42" width="16" height="10" rx="2"/>
+    <rect x="252" y="42" width="16" height="10" rx="2"/>
+  </g>
+  <rect x="0" y="96" width="320" height="104" fill="#0284c7"/>
+  <text x="160" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#e0f2fe" font-weight="700">Dr. Hantje Ponto, DEA</text>
+  <text x="160" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" font-weight="900">DASAR LISTRIK</text>
+</svg>

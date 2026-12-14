@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#f8fafc"/>
+  <rect x="0" y="0" width="320" height="115" fill="#1e293b"/>
+  <path d="M0 90 Q 80 15 160 65 T 320 35" stroke="#ef4444" stroke-width="10" fill="none"/>
+  <path d="M0 105 Q 90 35 180 80 T 320 55" stroke="#facc15" stroke-width="10" fill="none"/>
+  <path d="M0 70 Q 75 10 155 50 T 320 20" stroke="#3b82f6" stroke-width="9" fill="none"/>
+  <path d="M0 112 Q 110 50 200 95 T 320 75" stroke="#22c55e" stroke-width="9" fill="none"/>
+  <rect x="0" y="115" width="320" height="85" fill="#22c55e"/>
+  <text x="20" y="156" font-family="Arial, sans-serif" font-size="28" fill="#ffffff" font-weight="900" letter-spacing="1">ELECTRONICS</text>
+  <text x="20" y="182" font-family="Arial, sans-serif" font-size="14" fill="#dcfce7" font-weight="700">FOR ELECTRICIANS</text>
+</svg>
