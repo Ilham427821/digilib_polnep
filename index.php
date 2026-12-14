@@ -15,7 +15,7 @@ session_start();
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="public/vendor/glider.min.css" media="all" />
   <link rel="stylesheet" href="public/css/digilib-tailwind.css" media="all" />
-  <link rel="stylesheet" href="public/css/styles.css" media="all" />
+  <link rel="stylesheet" href="public/css/styles.css?v=2" media="all" />
 </head>
 <body class="bg-white" data-asset-base="public/">
   <!-- Header (Desktop & Mobile sesuai Figma Digilib Polnep) -->
@@ -694,7 +694,7 @@ session_start();
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="public/vendor/glider.js"></script>
-  <script src="public/js/fallback-data.js"></script>
-  <script src="public/js/app.js"></script>
+  <script src="public/js/fallback-data.js?v=2"></script>
+  <script src="public/js/app.js?v=2"></script>
 </body>
 </html>

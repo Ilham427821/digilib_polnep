@@ -198,8 +198,7 @@
         throw new Error('INVALID_JSON_RESPONSE');
       }
       if (!res.ok) {
-        // If backend failed due to MySQL not running (500), switch cleanly to offline fallback
-        if (res.status >= 500 && typeof window.digilibLocalApi === 'function') {
+        if ((res.status === 404 || res.status === 405 || res.status >= 500) && typeof window.digilibLocalApi === 'function') {
           usingOfflineFallback = true;
           return window.digilibLocalApi(url, options);
         }
@@ -1919,28 +1918,40 @@
     });
   }
 
+  function applyHomeData(data) {
+    state.categories = data.categories || [];
+    state.popularBooks = data.popularBooks || [];
+    state.allBooks = data.books || [];
+    state.stats = data.stats || state.stats;
+    state.leaderboard = data.leaderboard || [];
+    state.student = data.student || null;
+    state.admin = data.admin || null;
+    state.shelf = data.shelf || { loans: [], bookmarks: [], readingHistory: [] };
+
+    renderNavbarAuth();
+    renderCategories();
+    renderPopularBooks();
+    renderLastRead();
+    renderAssets();
+    renderBestReaders();
+    renderExtraHomepageSections();
+  }
+
   async function init() {
     bindEvents();
     renderHeroSlide(0);
     try {
       const data = await api('api.php?action=home&visit=1');
-      state.categories = data.categories || [];
-      state.popularBooks = data.popularBooks || [];
-      state.allBooks = data.books || [];
-      state.stats = data.stats || state.stats;
-      state.leaderboard = data.leaderboard || [];
-      state.student = data.student || null;
-      state.admin = data.admin || null;
-      state.shelf = data.shelf || { loans: [], bookmarks: [], readingHistory: [] };
-
-      renderNavbarAuth();
-      renderCategories();
-      renderPopularBooks();
-      renderLastRead();
-      renderAssets();
-      renderBestReaders();
-      renderExtraHomepageSections();
+      applyHomeData(data);
     } catch (err) {
+      if (typeof window.digilibLocalApi === 'function') {
+        try {
+          usingOfflineFallback = true;
+          const fallbackData = await window.digilibLocalApi('api.php?action=home&visit=1');
+          applyHomeData(fallbackData);
+          return;
+        } catch {}
+      }
       showToast('Gagal memuat data perpustakaan: ' + err.message, 'error');
     }
   }
